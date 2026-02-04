@@ -1,0 +1,31 @@
+{
+  "name": "openclaw-installer",
+  "version": "1.0.1",
+  "description": "Openclaw installer/manager (bootstrap via npm exec)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "bin": {
+    "openclaw-installer": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3"
+  }
+}
